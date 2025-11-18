@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+ 
+<div id="App">
+    
+
+    <div class="container">
+                    <nav class="navbar bg-body-tertiary navbar-lg mt-5">
+                       
+                             <button class="btn btn-outline-light bg-success" 
+                             @click="isCartActive=false" style="border-radius: 10px;">product</button>
+                            <button class="btn btn-outline-light bg-success"  
+                            @click="isCartActive=true" style="border-radius: 10px;" >cart</button>
+                     
+                    </nav>
+
+                    <!-- all products -->
+                          
+                    <div class="row" v-if="!isCartActive">
+                        <div class="col-4 mt-5" v-for="product in products" :key="product.id">
+                            <div class="card mt-4" style="width: 18rem;">
+                                <img :src="product.image" class="card-img-top" style="width:100px; height:100px">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ product.name }}</h5>
+                                    <p class="card-text">{{product.descr}}</p>
+                                    <button class="btn btn-primary"
+                                            @click="addToCart(product)"
+                                            :disabled="product.stock == 0">
+                                            add to cart
+                                    </button>
+                                    <div class="btn btn-dark ms-4">stock : {{product.stock}}</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                        <!-- cart -->
+
+                        <div class="container" v-if="isCartActive">
+                                   <div class="alert alert-warning mt-4" v-if="cart.length==0">
+                                    No Products in Cart
+                                   </div>
+                                <table v-if="cart.length!==0" class="table table-borderd table-hover table-striped mt-5">
+                                    <tr>
+                                        <th>id</th>
+                                        <th>name</th>
+                                        <th>image</th>
+                                        <th>price</th>
+                                        <th>quantity</th>
+                                        <th>total</th>
+                                        <th>controls</th>
+                                    </tr>
+                                    
+                                    <tr v-for="item in cart" :key="item.product.id">
+                                        <td>{{ item.product.id }}</td>
+                                        <td>{{ item.product.name }}</td>
+                                        <td><img :src=" item.product.image" style="width:50px; height:50px;"></td>
+                                        <td>{{ item.product.price }} EGP</td>
+                                        <td>
+                                                <button class="btn btn-sm btn-success" @click="increase(item)">+</button>
+                                                    <span class="mx-2">{{ item.quantity }}</span>
+                                                <button class="btn btn-sm btn-warning" @click="decrease(item)">-</button>
+                                        </td>
+                                        <td>{{ item.product.price * item.quantity }} EGP</td>
+                                        <td>
+                                            <button class="btn btn-danger" @click="deleteCart(item)">delete all</button>
+                                            <button class="btn btn-danger ms-4" @click="deleteOne(item)">delete one</button>
+                                        </td>
+                                    </tr>
+                                </table>
+                        </div>
+                    
+                       
+
+
+
+     </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+    <script src="js/jQuery 3.7.1.main.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/vue.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
